@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-dev-shm-usage', '--allow-file-access-from-files'] });
+const page = await browser.newPage({ viewport: { width: 1500, height: 1000 }, deviceScaleFactor: 2 });
+await page.goto('file:///workspace/bhookamp/dist/index.html', { waitUntil: 'networkidle' });
+await page.waitForTimeout(5000);
+await page.locator('.preset').nth(2).click();
+await page.waitForTimeout(6000);
+await page.locator('.tab').nth(2).click();
+await page.waitForTimeout(6000);
+await page.screenshot({ path: 'docs/screenshots/06-rock-reference.png' });
+await browser.close();
+console.log('ok');
